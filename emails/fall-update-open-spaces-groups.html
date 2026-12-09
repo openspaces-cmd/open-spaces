@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<!--
+  Open Spaces — Fall update episode + year-end ask (hand-coded, client-safe HTML)
+  Subject:   Our fall update is here — and a year-end ask
+  Preheader: set in the hidden div right after <body>.
+
+  Merge fields / footer tokens (HubSpot syntax; swap if sending elsewhere):
+    {{ unsubscribe_link }}                 required unsubscribe URL
+    {{ site_settings.company_name }} etc.  mailing address required by CAN-SPAM
+
+  Images are served from the website at /email/ (public/email in the repo),
+  so they go live once this branch is deployed.
+
+  Light / dark:
+    Light (default): ivory page, extra-light-ivory card, midnight ink.
+    Dark: prefers-color-scheme for Apple Mail, iOS Mail, Outlook Mac and
+    Samsung; [data-ogsc]/[data-ogsb] for Outlook.com and the Outlook apps.
+    The header and giving bands are midnight in both modes, so they hold up
+    when Gmail's apps force their own dark colors.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Our fall update is here — and a year-end ask</title>
+
+<!--[if mso]>
+<noscript><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+<style>
+  table, td, p, a, span, li, h1, h2 { font-family: Arial, Helvetica, sans-serif !important; }
+</style>
+<![endif]-->
+
+<!--[if !mso]><!-->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Brand display face (Apple Mail, iOS Mail, Outlook Mac, Samsung Mail).
+     Every other client falls back to the Arial Narrow / Arial stack. */
+  @font-face {
+    font-family: 'Morganite';
+    font-style: normal;
+    font-weight: 500;
+    src: url('https://www.theopenspacescollective.com/fonts/Morganite-Medium.ttf') format('truetype');
+  }
+</style>
+<!--<![endif]-->
+
+<style>
+  :root { color-scheme: light dark; supported-color-schemes: light dark; }
+
+  html, body { margin: 0 !important; padding: 0 !important; height: 100% !important; width: 100% !important; }
+  * { -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+  table, td { mso-table-lspace: 0pt !important; mso-table-rspace: 0pt !important; }
+  table { border-spacing: 0 !important; border-collapse: collapse !important; }
+  img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+  a { text-decoration: none; }
+  a[x-apple-data-detectors], .unstyle-auto-detected-links a { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
+  u + #body a { color: inherit; text-decoration: none; font-size: inherit; font-family: inherit; font-weight: inherit; line-height: inherit; }
+  #MessageViewBody a { color: inherit; text-decoration: none; font-size: inherit; font-family: inherit; font-weight: inherit; line-height: inherit; }
+
+  /* Phones */
+  @media screen and (max-width: 620px) {
+    .container { width: 100% !important; }
+    .px { padding-left: 24px !important; padding-right: 24px !important; }
+    .body-copy { font-size: 16px !important; line-height: 26px !important; }
+    .display { font-size: 60px !important; line-height: 54px !important; }
+    .display-sm { font-size: 52px !important; line-height: 48px !important; }
+    .fluid { width: 100% !important; max-width: 100% !important; height: auto !important; }
+    .btn-wrap { width: 100% !important; }
+    .btn-full { width: 100% !important; }
+    .btn-full td { display: block !important; width: auto !important; }
+    .btn-full a { display: block !important; text-align: center !important; }
+    .stack { display: block !important; width: 100% !important; }
+    .stack-gap { padding-top: 12px !important; padding-left: 0 !important; }
+  }
+
+  /* Dark mode — Apple Mail, iOS Mail, Outlook for Mac, Samsung, some Android */
+  @media (prefers-color-scheme: dark) {
+    .page-bg { background-color: #11161b !important; }
+    .card-bg { background-color: #1d252d !important; }
+    .band { background-color: #27313b !important; }
+    .ink { color: #f9f2ea !important; }
+    .copy { color: #e4ddd5 !important; }
+    .muted { color: #bec6c4 !important; }
+    .camel { color: #d4a25a !important; }
+    .rule { border-color: #3a4652 !important; }
+    .btn-solid { background-color: #bf8b3e !important; border-color: #bf8b3e !important; }
+    .btn-solid a { color: #1d252d !important; }
+    .btn-line { border-color: #f9f2ea !important; }
+    .btn-line a { color: #f9f2ea !important; }
+  }
+
+  /* Outlook.com + Outlook apps dark mode */
+  [data-ogsc] .ink { color: #f9f2ea !important; }
+  [data-ogsc] .copy { color: #e4ddd5 !important; }
+  [data-ogsc] .muted { color: #bec6c4 !important; }
+  [data-ogsc] .camel { color: #d4a25a !important; }
+  [data-ogsb] .page-bg { background-color: #11161b !important; }
+  [data-ogsb] .card-bg { background-color: #1d252d !important; }
+  [data-ogsb] .band { background-color: #27313b !important; }
+  [data-ogsb] .btn-solid { background-color: #bf8b3e !important; }
+  [data-ogsc] .btn-solid a { color: #1d252d !important; }
+  [data-ogsc] .btn-line a { color: #f9f2ea !important; }
+</style>
+</head>
+
+<body id="body" class="page-bg" style="margin:0; padding:0; width:100%; background-color:#f9f2ea; word-spacing:normal;">
+
+  <!-- Preheader: inbox preview text, hidden in the email -->
+  <div style="display:none; font-size:1px; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden; mso-hide:all;">
+    What we&rsquo;ve seen in our first small groups, how to join the waitlist, and a year-end ask.
+    &#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;
+  </div>
+
+  <div role="article" aria-roledescription="email" aria-label="Our fall update is here — and a year-end ask" lang="en" style="font-size:medium;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="page-bg" style="background-color:#f9f2ea;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+
+        <!--[if mso]><table role="presentation" align="center" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" class="container card-bg" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px; background-color:#fdfaf6;">
+
+          <!-- ============ HEADER (midnight in both modes) ============ -->
+          <tr>
+            <td class="px band" align="left" bgcolor="#1d252d" style="background-color:#1d252d; padding:28px 48px;">
+              <a href="https://www.theopenspacescollective.com" target="_blank" style="display:inline-block;">
+                <img src="https://www.theopenspacescollective.com/email/logo-ivory.png"
+                     width="160" height="36" alt="Open Spaces"
+                     style="display:block; width:160px; height:auto; color:#f9f2ea; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:18px; font-weight:700;">
+              </a>
+            </td>
+          </tr>
+
+          <!-- ============ EPISODE ============ -->
+          <tr>
+            <td class="px" style="padding:44px 48px 0 48px;">
+              <p class="camel" style="margin:0 0 6px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:14px; line-height:20px; font-weight:700; color:#bf8b3e;">
+                New episode
+              </p>
+              <h1 class="ink display" style="margin:0; font-family:'Morganite', 'Arial Narrow', Arial, Helvetica, sans-serif; font-size:76px; line-height:68px; font-weight:500; text-transform:uppercase; letter-spacing:0.01em; color:#1d252d; mso-line-height-rule:exactly;">
+                Our fall update is here
+              </h1>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="px" style="padding:24px 48px 0 48px;">
+              <p class="copy body-copy" style="margin:0 0 20px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#3c3e40;">
+                Hi friends,
+              </p>
+              <p class="copy body-copy" style="margin:0 0 28px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#3c3e40;">
+                Our new episode is here &ndash; an update on what&rsquo;s been happening since the summer.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Thumbnail (links to the episode) -->
+          <tr>
+            <td class="px" style="padding:0 48px;">
+              <a href="https://www.theopenspacescollective.com/podcast/open-spaces-groups" target="_blank" style="display:block;">
+                <img src="https://www.theopenspacescollective.com/email/open-spaces-groups-thumb.jpg"
+                     width="504" height="284" class="fluid"
+                     alt="Play the episode: Open Spaces Groups &mdash; Jeff &amp; Jourdan Johnson"
+                     style="display:block; width:100%; max-width:504px; height:auto; border-radius:4px; background-color:#d9c8b5; color:#1d252d; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; font-weight:700; line-height:24px; text-align:center;">
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td class="px" style="padding:12px 48px 0 48px;">
+              <p class="muted" style="margin:0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:14px; line-height:20px; color:#717879;">
+                <strong class="ink" style="font-weight:700; color:#1d252d;">Open Spaces Groups</strong>&nbsp;&nbsp;&middot;&nbsp;&nbsp;34 min
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="px" style="padding:28px 48px 0 48px;">
+              <p class="copy body-copy" style="margin:0 0 20px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#3c3e40;">
+                In this episode, we give some fun life updates, and also share a lot about our pilot small groups that launched this fall, paving the way towards new groups that will be open to all in the new year.
+              </p>
+              <p class="copy body-copy" style="margin:0 0 20px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#3c3e40;">
+                What we&rsquo;ve seen in those groups has been so encouraging. People who have carried a heavy burden alone for years are finally being known &mdash; sharing their stories out loud, and hearing, &ldquo;I get it. You&rsquo;re not alone.&rdquo; Watching strangers become a community, and watching shame lose its grip when a story is shared in the light, has been one of the most hopeful things we&rsquo;ve been part of.
+              </p>
+              <p class="copy body-copy" style="margin:0 0 32px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#3c3e40;">
+                And now we&rsquo;re so excited to open it up. Sign-ups for our next round of groups launch soon, women&rsquo;s and men&rsquo;s groups, open to all, but the waitlist is open now. If you&rsquo;ve been waiting for a place like this, we&rsquo;d love for you to join us.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Buttons: Listen (solid) + Waitlist (outline). VML for Outlook Windows. -->
+          <tr>
+            <td class="px" style="padding:0 48px;">
+              <table role="presentation" class="btn-wrap" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="stack" valign="top">
+                    <!--[if mso]>
+                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://www.theopenspacescollective.com/podcast/open-spaces-groups" style="height:50px; v-text-anchor:middle; width:228px;" arcsize="8%" stroke="f" fillcolor="#1d252d">
+                      <w:anchorlock/>
+                      <center style="color:#f9f2ea; font-family:Arial, Helvetica, sans-serif; font-size:15px; font-weight:bold;">Listen to the episode</center>
+                    </v:roundrect>
+                    <![endif]-->
+                    <!--[if !mso]><!-->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="btn-full">
+                      <tr>
+                        <td class="btn-solid" bgcolor="#1d252d" style="background-color:#1d252d; border:2px solid #1d252d; border-radius:4px;">
+                          <a href="https://www.theopenspacescollective.com/podcast/open-spaces-groups" target="_blank" style="display:inline-block; padding:13px 26px; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:700; color:#f9f2ea; text-decoration:none; border-radius:4px;">Listen to the episode</a>
+                        </td>
+                      </tr>
+                    </table>
+                    <!--<![endif]-->
+                  </td>
+                  <td class="stack stack-gap" valign="top" style="padding-left:12px;">
+                    <!--[if mso]>
+                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://www.theopenspacescollective.com/groups#waitlist" style="height:50px; v-text-anchor:middle; width:208px;" arcsize="8%" strokecolor="#1d252d" strokeweight="2px" fill="f">
+                      <w:anchorlock/>
+                      <center style="color:#1d252d; font-family:Arial, Helvetica, sans-serif; font-size:15px; font-weight:bold;">Join the waitlist</center>
+                    </v:roundrect>
+                    <![endif]-->
+                    <!--[if !mso]><!-->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="btn-full">
+                      <tr>
+                        <td class="btn-line" style="border:2px solid #1d252d; border-radius:4px;">
+                          <a href="https://www.theopenspacescollective.com/groups#waitlist" target="_blank" class="ink" style="display:inline-block; padding:13px 26px; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:700; color:#1d252d; text-decoration:none; border-radius:4px;">Join the waitlist</a>
+                        </td>
+                      </tr>
+                    </table>
+                    <!--<![endif]-->
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ YEAR-END ASK (midnight band in both modes) ============ -->
+          <tr>
+            <td style="padding:48px 0 0 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="px band" bgcolor="#1d252d" style="background-color:#1d252d; padding:44px 48px 44px 48px;">
+                    <p style="margin:0 0 6px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:14px; line-height:20px; font-weight:700; color:#d4a25a;">
+                      Finish the year strong
+                    </p>
+                    <h2 class="display-sm" style="margin:0 0 20px 0; font-family:'Morganite', 'Arial Narrow', Arial, Helvetica, sans-serif; font-size:64px; line-height:58px; font-weight:500; text-transform:uppercase; letter-spacing:0.01em; color:#f9f2ea; mso-line-height-rule:exactly;">
+                      A year-end ask
+                    </h2>
+                    <p class="body-copy" style="margin:0 0 20px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#e4ddd5;">
+                      Giving Tuesday was an encouraging step toward our goal &mdash; <strong style="font-weight:700; color:#f9f2ea;">$4,760</strong> came in that day, and we&rsquo;re so grateful.
+                    </p>
+
+                    <!-- Goal callout -->
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px 0;">
+                      <tr>
+                        <td style="border-left:3px solid #bf8b3e; padding:4px 0 4px 18px;">
+                          <p style="margin:0; font-family:'Morganite', 'Arial Narrow', Arial, Helvetica, sans-serif; font-size:60px; line-height:56px; font-weight:500; color:#f9f2ea; mso-line-height-rule:exactly;">$30,000</p>
+                          <p style="margin:4px 0 0 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:14px; line-height:22px; color:#bec6c4;">Our year-end giving goal</p>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <p class="body-copy" style="margin:0 0 12px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#e4ddd5;">
+                      As we close out the year, our year-end giving goal is $30,000 toward:
+                    </p>
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px 0;">
+                      <tr>
+                        <td width="22" valign="top" style="padding:0 0 8px 0; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#d4a25a;">&bull;</td>
+                        <td valign="top" class="body-copy" style="padding:0 0 8px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#e4ddd5;">New podcast episodes</td>
+                      </tr>
+                      <tr>
+                        <td width="22" valign="top" style="padding:0 0 8px 0; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#d4a25a;">&bull;</td>
+                        <td valign="top" class="body-copy" style="padding:0 0 8px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#e4ddd5;">Our small groups and scholarships</td>
+                      </tr>
+                      <tr>
+                        <td width="22" valign="top" style="padding:0 0 8px 0; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#d4a25a;">&bull;</td>
+                        <td valign="top" class="body-copy" style="padding:0 0 8px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#e4ddd5;">Building our podcast studio</td>
+                      </tr>
+                      <tr>
+                        <td width="22" valign="top" style="padding:0 0 8px 0; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#d4a25a;">&bull;</td>
+                        <td valign="top" class="body-copy" style="padding:0 0 8px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#e4ddd5;">Our operating expenses</td>
+                      </tr>
+                    </table>
+                    <p class="body-copy" style="margin:0 0 28px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#e4ddd5;">
+                      Would you help us finish the year strong? Every gift, of any size, helps.
+                    </p>
+
+                    <!-- Give button (camel on midnight; midnight text for contrast) -->
+                    <!--[if mso]>
+                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://www.theopenspacescollective.com/give" style="height:50px; v-text-anchor:middle; width:200px;" arcsize="8%" stroke="f" fillcolor="#bf8b3e">
+                      <w:anchorlock/>
+                      <center style="color:#1d252d; font-family:Arial, Helvetica, sans-serif; font-size:15px; font-weight:bold;">Give before Dec 31</center>
+                    </v:roundrect>
+                    <![endif]-->
+                    <!--[if !mso]><!-->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="btn-full">
+                      <tr>
+                        <td bgcolor="#bf8b3e" style="background-color:#bf8b3e; border:2px solid #bf8b3e; border-radius:4px;">
+                          <a href="https://www.theopenspacescollective.com/give" target="_blank" style="display:inline-block; padding:13px 30px; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:700; color:#1d252d; text-decoration:none; border-radius:4px;">Give before Dec 31</a>
+                        </td>
+                      </tr>
+                    </table>
+                    <!--<![endif]-->
+
+                    <p style="margin:24px 0 0 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#bec6c4;">
+                      Open Spaces Collective, Inc. is a 501(c)(3) nonprofit, and all gifts are tax deductible.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ SIGN-OFF ============ -->
+          <tr>
+            <td class="px" style="padding:40px 48px 0 48px;">
+              <p class="copy body-copy" style="margin:0 0 4px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#3c3e40;">
+                With gratitude,
+              </p>
+              <p class="ink" style="margin:0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:18px; line-height:26px; font-weight:700; color:#1d252d;">
+                Jeff &amp; Jourdan Johnson
+              </p>
+              <p class="muted" style="margin:0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:14px; line-height:22px; color:#717879;">
+                Open Spaces Collective
+              </p>
+            </td>
+          </tr>
+
+          <!-- ============ FOOTER ============ -->
+          <tr>
+            <td class="px" style="padding:36px 48px 0 48px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr><td class="rule" style="border-top:1px solid #d9c8b5; font-size:0; line-height:0; height:1px;">&nbsp;</td></tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="px" style="padding:24px 48px 0 48px; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:14px; line-height:24px;">
+              <a href="https://www.theopenspacescollective.com/podcast" target="_blank" class="ink" style="color:#1d252d; font-weight:600; text-decoration:none;">Podcast</a>
+              <span class="muted" style="color:#717879;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>
+              <a href="https://www.theopenspacescollective.com/groups" target="_blank" class="ink" style="color:#1d252d; font-weight:600; text-decoration:none;">Groups</a>
+              <span class="muted" style="color:#717879;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>
+              <a href="https://www.theopenspacescollective.com/stories" target="_blank" class="ink" style="color:#1d252d; font-weight:600; text-decoration:none;">Stories</a>
+              <span class="muted" style="color:#717879;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>
+              <a href="https://www.theopenspacescollective.com/give" target="_blank" class="camel" style="color:#9a6e2c; font-weight:700; text-decoration:none;">Give</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="px" style="padding:4px 48px 0 48px; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:14px; line-height:24px;">
+              <a href="https://www.instagram.com/open.spaces.podcast" target="_blank" class="muted" style="color:#717879; text-decoration:underline;">Instagram</a>
+              <span class="muted" style="color:#717879;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>
+              <a href="https://www.tiktok.com/@openspacespodcast" target="_blank" class="muted" style="color:#717879; text-decoration:underline;">TikTok</a>
+              <span class="muted" style="color:#717879;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>
+              <a href="https://www.youtube.com/@openspacespodcast" target="_blank" class="muted" style="color:#717879; text-decoration:underline;">YouTube</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="px" style="padding:20px 48px 40px 48px;">
+              <p class="muted" style="margin:0 0 8px 0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#717879;">
+                You&rsquo;re receiving this email because you signed up for updates from Open Spaces Collective. Questions? Just reply, or write to
+                <a href="mailto:questions@openspacespodcast.com" class="muted" style="color:#717879; text-decoration:underline;">questions@openspacespodcast.com</a>.
+              </p>
+              <p class="muted" style="margin:0; font-family:'Montserrat', Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#717879;">
+                {{ site_settings.company_name }}, {{ site_settings.company_street_address_1 }}, {{ site_settings.company_city }}, {{ site_settings.company_state }} {{ site_settings.company_zip }}<br>
+                <a href="{{ unsubscribe_link }}" target="_blank" class="muted" style="color:#717879; text-decoration:underline;">Unsubscribe</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+
+      </td>
+    </tr>
+  </table>
+  </div>
+</body>
+</html>
